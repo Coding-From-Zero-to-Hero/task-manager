@@ -1,0 +1,19 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using SharedKernel;
+
+namespace Domain.TaskItem;
+
+public class TaskItem: Entity
+{
+    public Guid Id { get; set; }
+    public string Title { get; set; }
+    public string Description { get; set; }
+    public DateTime DueDate { get; set; }
+    public PriorityLevels Priority { get; set; } = PriorityLevels.Low;
+    public Guid OwnerId { get; set; }
+    public Statuses Status { get; set; } = Statuses.ToDo;
+    public DateTime CreatedAt { get; set; }
+    public DateTime? UpdatedAt { get; set; }
+}
