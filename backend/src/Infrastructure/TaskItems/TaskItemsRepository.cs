@@ -24,4 +24,9 @@ internal class TaskItemsRepository(IApplicationDbContext context) : ITaskItemRep
                 cancellationToken
             );
     }
+
+    public Task Update(CancellationToken cancellationToken)
+    {
+        return context.SaveChangesAsync(cancellationToken);
+    }
 }

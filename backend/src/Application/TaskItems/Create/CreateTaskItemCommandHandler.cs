@@ -5,6 +5,7 @@ using Application.Abstractions.Authentication;
 using Application.Abstractions.Messaging;
 using Application.Abstractions.Repositories;
 using Domain.TaskItem;
+using Domain.TaskItem.DomainEvents;
 using SharedKernel;
 
 namespace Application.TaskItems.Create;
@@ -29,7 +30,7 @@ public class CreateTaskItemCommandHandler(
             CreatedAt = dateTimeProvider.UtcNow
         };
 
-        //taskItem.Raise(new TaskItemCratedDomainEvent(taskItem.Id));
+        taskItem.Raise(new TaskItemCreatedDomainEvent(taskItem));
 
         await repository.Create(taskItem, cancellationToken);
 
