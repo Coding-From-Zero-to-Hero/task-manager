@@ -8,6 +8,7 @@ namespace Application.Abstractions.Repositories;
 public interface ITaskItemRepository
 {
     Task<TaskItem> GetById(Guid TaskId, Guid userId, CancellationToken cancellationToken);
+    Task<List<TaskItem>> GetAll(Guid userId, CancellationToken cancellationToken);
     Task Create(TaskItem taskItem, CancellationToken cancellationToken);
     Task Update(CancellationToken cancellationToken);
 }

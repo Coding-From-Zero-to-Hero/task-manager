@@ -16,6 +16,13 @@ internal class TaskItemsRepository(IApplicationDbContext context) : ITaskItemRep
         await context.SaveChangesAsync(cancellationToken);
     }
 
+    public async Task<List<TaskItem>> GetAll(Guid userId, CancellationToken cancellationToken)
+    {
+        return await context.TaskItems
+            .Where(t => t.OwnerId == userId)
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task<TaskItem> GetById(Guid TaskId, Guid userId, CancellationToken cancellationToken)
     {
         return await context.TaskItems
