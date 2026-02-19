@@ -11,4 +11,5 @@ public interface ITaskItemRepository
     Task<List<TaskItem>> GetAll(Guid userId, CancellationToken cancellationToken);
     Task Create(TaskItem taskItem, CancellationToken cancellationToken);
     Task Update(CancellationToken cancellationToken);
+    Task Delete(TaskItem taskItem, CancellationToken cancellationToken);
 }
