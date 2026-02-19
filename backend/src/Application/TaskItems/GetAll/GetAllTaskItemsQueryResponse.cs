@@ -16,5 +16,6 @@ public sealed record TaskListItem
     public string Title { get; init; }
     public PriorityLevels Priority { get; set; }
     public Statuses Status { get; set; }
+    public DateTime? DueDate { get; set; }
     public DateTime CreatedAt { get; set; }
 }

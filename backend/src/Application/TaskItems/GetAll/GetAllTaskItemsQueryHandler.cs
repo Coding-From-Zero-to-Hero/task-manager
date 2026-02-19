@@ -25,6 +25,7 @@ public sealed class GetAllTaskItemsQueryHandler(
             {
                 Id = taskItem.Id,
                 Title = taskItem.Title,
+                DueDate = taskItem.DueDate,
                 Priority = taskItem.Priority,
                 Status = taskItem.Status
             });

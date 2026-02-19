@@ -13,6 +13,17 @@ builder.Host.UseSerilog((context, loggerConfig) => loggerConfig.ReadFrom.Configu
 
 builder.Services.AddSwaggerGenWithAuth();
 
+// CORS configuration
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
+
 builder.Services
     .AddApplication()
     .AddPresentation()
@@ -39,6 +50,8 @@ app.MapHealthChecks("health", new HealthCheckOptions
 app.UseRequestContextLogging();
 
 app.UseSerilogRequestLogging();
+
+app.UseCors();
 
 app.UseExceptionHandler();
 
