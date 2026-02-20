@@ -26,7 +26,7 @@ internal sealed class RegisterUserCommandHandler(IUserRepository repository, IPa
             PasswordHash = passwordHasher.Hash(command.Password)
         };
 
-        user.Raise(new UserRegisteredDomainEvent(user.Id));
+        user.Raise(new UserRegisteredDomainEvent(user.Email));
 
         await repository.Add(user, cancellationToken);
 
